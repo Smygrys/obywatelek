@@ -10,7 +10,7 @@
           .register("/sw.js")
           .then((reg) => console.log("Service Worker registered", reg))
           .catch((err) =>
-            console.error("Service Worker **not** registered", err)
+            console.error("Service Worker **not** registered", err),
           );
       } else {
         console.warn("Service Worker not supported in this browser");
@@ -388,10 +388,11 @@
         </main>
         <button
           class="Login_submitButton"
-          onclick="window.location.href;dashboard.html;"
+          onclick="location.href = 'dashboard.html'"
         >
           <p>Zaloguj się</p>
         </button>
+
         <footer class="Login_footer">
           <div class="Login_footerImages">
             <img
