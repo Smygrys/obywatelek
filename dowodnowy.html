@@ -1,6 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
+    <link rel="manifest" href="/manifest.json" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta
       name="viewport"
@@ -296,7 +297,7 @@
         }
       }
     </style>
-    </head>
+  </head>
   <body class="">
     <header>
       <a href="dashboard.html">
@@ -304,7 +305,7 @@
       </a>
       <span
         style="
-          font-family: 'Inter';
+          font-family: &quot;Inter&quot;;
           font-weight: 900;
           position: relative;
           left: -6%;
@@ -453,14 +454,8 @@
       </div>
 
       <div class="form-group">
-        <label for="input-data-urodzenia"
-          >Data urodzenia (DD.MM.RRRR)</label
-        >
-        <input
-          type="text"
-          id="input-data-urodzenia"
-          name="data-urodzenia"
-        />
+        <label for="input-data-urodzenia">Data urodzenia (DD.MM.RRRR)</label>
+        <input type="text" id="input-data-urodzenia" name="data-urodzenia" />
       </div>
 
       <div class="form-group">
@@ -474,11 +469,7 @@
 
       <div class="form-group">
         <label for="input-nazwisko-rodowe">Nazwisko rodowe</label>
-        <input
-          type="text"
-          id="input-nazwisko-rodowe"
-          name="nazwisko-rodowe"
-        />
+        <input type="text" id="input-nazwisko-rodowe" name="nazwisko-rodowe" />
       </div>
 
       <div class="form-group">
@@ -487,9 +478,7 @@
       </div>
 
       <div class="form-group">
-        <label for="input-nazwisko-rodowe-ojca"
-          >Nazwisko rodowe ojca</label
-        >
+        <label for="input-nazwisko-rodowe-ojca">Nazwisko rodowe ojca</label>
         <input
           type="text"
           id="input-nazwisko-rodowe-ojca"
@@ -498,9 +487,7 @@
       </div>
 
       <div class="form-group">
-        <label for="input-nazwisko-rodowe-matki"
-          >Nazwisko rodowe matki</label
-        >
+        <label for="input-nazwisko-rodowe-matki">Nazwisko rodowe matki</label>
         <input
           type="text"
           id="input-nazwisko-rodowe-matki"
@@ -518,25 +505,13 @@
       </div>
 
       <div class="form-group">
-        <label for="input-adres-linia1"
-          >Adres zameldowania (Linia 1)</label
-        >
-        <input
-          type="text"
-          id="input-adres-linia1"
-          name="adres-linia1"
-        />
+        <label for="input-adres-linia1">Adres zameldowania (Linia 1)</label>
+        <input type="text" id="input-adres-linia1" name="adres-linia1" />
       </div>
 
       <div class="form-group">
-        <label for="input-adres-linia2"
-          >Adres zameldowania (Linia 2)</label
-        >
-        <input
-          type="text"
-          id="input-adres-linia2"
-          name="adres-linia2"
-        />
+        <label for="input-adres-linia2">Adres zameldowania (Linia 2)</label>
+        <input type="text" id="input-adres-linia2" name="adres-linia2" />
       </div>
 
       <div class="form-group">
@@ -617,9 +592,7 @@
         <p class="krecha"></p>
         <section class="dana">
           <p class="info">Nazwiskо rodowе</p>
-          <p class="main editable-data" data-field="nazwisko-rodowe">
-            SZLAMA
-          </p>
+          <p class="main editable-data" data-field="nazwisko-rodowe">SZLAMA</p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
@@ -720,35 +693,35 @@
     <div class="BottomNav_bottomNav__JQdpA">
       <div
         class="BottomNav_bnTab__WzkWH"
-        onclick="window.location.href='dashboard.html'"
+        onclick="window.location.href = 'dashboard.html'"
       >
         <img src="./dowodnowy_files/ab001_home.svg" alt="dashboard" />
         <span>Start</span>
       </div>
       <div
         class="BottomNav_bnTab__WzkWH"
-        onclick="window.location.href='documents.html'"
+        onclick="window.location.href = 'documents.html'"
       >
         <img src="./dowodnowy_files/b002_framed_person.svg" alt="documents" />
         <span>Dokumenty</span>
       </div>
       <div
         class="BottomNav_bnTab__WzkWH"
-        onclick="window.location.href='services.html'"
+        onclick="window.location.href = 'services.html'"
       >
         <img src="./dowodnowy_files/ac001_services.svg" alt="services" />
         <span>Usługi</span>
       </div>
       <div
         class="BottomNav_bnTab__WzkWH"
-        onclick="window.location.href='qr.html'"
+        onclick="window.location.href = 'qr.html'"
       >
         <img src="./dowodnowy_files/ai001_scanner_qr.svg" alt="qr" />
         <span>Kod QR</span>
       </div>
       <div
         class="BottomNav_bnTab__WzkWH"
-        onclick="window.location.href='more.html'"
+        onclick="window.location.href = 'more.html'"
       >
         <img src="./dowodnowy_files/ab010_more.svg" alt="more" />
         <span class="BottomNav_activeText__6iAIF">Więcej</span>
@@ -862,44 +835,54 @@
         </section>
       </section>
     </section>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then((reg) => console.log("Service Worker zarejestrowany!", reg))
+            .catch((err) => console.log("Błąd rejestracji:", err));
+        });
+      }
+    </script>
 
-<script>
-    // Definicje podstawowych funkcji JS, których brakuje w oryginalnym kodzie
-    function confirmDelete() {
+    <script>
+      // Definicje podstawowych funkcji JS, których brakuje w oryginalnym kodzie
+      function confirmDelete() {
         if (confirm("Czy na pewno chcesz usunąć dokument?")) {
-            // Tutaj logika usuwania dokumentu
-            alert("Dokument usunięty (symulacja)");
+          // Tutaj logika usuwania dokumentu
+          alert("Dokument usunięty (symulacja)");
         }
-    }
+      }
 
-    function wybordokumentumenu() {
+      function wybordokumentumenu() {
         const menu = document.getElementById("wybordokumentu");
         menu.style.display = menu.style.display === "none" ? "block" : "none";
-    }
+      }
 
-    function danedowodowe() {
+      function danedowodowe() {
         document.getElementById("wybordokumentu").style.display = "none";
         document.getElementById("danedowodu").style.display = "block";
-    }
+      }
 
-    function danemdowodowe() {
+      function danemdowodowe() {
         document.getElementById("wybordokumentu").style.display = "none";
         document.getElementById("danemdowodu").style.display = "block";
-    }
+      }
 
-    function zamknij2() {
+      function zamknij2() {
         document.getElementById("danedowodu").style.display = "none";
         document.getElementById("danemdowodu").style.display = "none";
-    }
+      }
 
-    function wroc() {
+      function wroc() {
         document.getElementById("danedowodu").style.display = "none";
         document.getElementById("danemdowodu").style.display = "none";
         document.getElementById("wybordokumentu").style.display = "block";
-    }
-    // --- KONIEC DEFINICJI PODSTAWOWYCH FUNKCJI ---
+      }
+      // --- KONIEC DEFINICJI PODSTAWOWYCH FUNKCJI ---
 
-    document.addEventListener("DOMContentLoaded", () => {
+      document.addEventListener("DOMContentLoaded", () => {
         const editForm = document.getElementById("edit-data-form");
         const toggleButton = document.getElementById("edit-form-toggle");
         const updateButton = document.getElementById("update-button");
@@ -909,80 +892,80 @@
 
         // Lista wszystkich pól do edycji (mapowanie ID inputu do atrybutu data-field)
         const fieldsMapping = [
-            { inputId: "input-imie", dataField: "imie" },
-            { inputId: "input-nazwisko", dataField: "nazwisko" },
-            { inputId: "input-obywatelstwo", dataField: "obywatelstwo" },
-            { inputId: "input-data-urodzenia", dataField: "data-urodzenia" },
-            { inputId: "input-pesel", dataField: "pesel" },
-            // Dodatkowe dane
-            { inputId: "input-nazwisko-rodowe", dataField: "nazwisko-rodowe" },
-            { inputId: "input-plec", dataField: "plec" },
-            {
-                inputId: "input-nazwisko-rodowe-ojca",
-                dataField: "nazwisko-rodowe-ojca",
-            },
-            {
-                inputId: "input-nazwisko-rodowe-matki",
-                dataField: "nazwisko-rodowe-matki",
-            },
-            {
-                inputId: "input-miejsce-urodzenia",
-                dataField: "miejsce-urodzenia",
-            },
-            { inputId: "input-adres-linia1", dataField: "adres-linia1" },
-            { inputId: "input-adres-linia2", dataField: "adres-linia2" },
-            {
-                inputId: "input-data-zameldowania",
-                dataField: "data-zameldowania",
-            },
+          { inputId: "input-imie", dataField: "imie" },
+          { inputId: "input-nazwisko", dataField: "nazwisko" },
+          { inputId: "input-obywatelstwo", dataField: "obywatelstwo" },
+          { inputId: "input-data-urodzenia", dataField: "data-urodzenia" },
+          { inputId: "input-pesel", dataField: "pesel" },
+          // Dodatkowe dane
+          { inputId: "input-nazwisko-rodowe", dataField: "nazwisko-rodowe" },
+          { inputId: "input-plec", dataField: "plec" },
+          {
+            inputId: "input-nazwisko-rodowe-ojca",
+            dataField: "nazwisko-rodowe-ojca",
+          },
+          {
+            inputId: "input-nazwisko-rodowe-matki",
+            dataField: "nazwisko-rodowe-matki",
+          },
+          {
+            inputId: "input-miejsce-urodzenia",
+            dataField: "miejsce-urodzenia",
+          },
+          { inputId: "input-adres-linia1", dataField: "adres-linia1" },
+          { inputId: "input-adres-linia2", dataField: "adres-linia2" },
+          {
+            inputId: "input-data-zameldowania",
+            dataField: "data-zameldowania",
+          },
         ];
 
         // Funkcja do ładowania danych z Local Storage
         function loadDataFromLocalStorage() {
-            editableFields.forEach((field) => {
-                const dataField = field.getAttribute("data-field");
-                const savedValue = localStorage.getItem(`data-${dataField}`);
-                if (savedValue) {
-                    field.textContent = savedValue;
-                }
-            });
-
-            // Ładowanie zdjęcia
-            const savedPhoto = localStorage.getItem("document-photo-data");
-            if (savedPhoto) {
-                documentPhoto.src = savedPhoto;
-                // Zapisz załadowane src jako "oryginalne" dla celów podglądu
-                documentPhoto.dataset.originalSrc = savedPhoto;
-            } else {
-                // Jeśli brak zapisu, użyj domyślnego src z HTML jako "oryginalnego"
-                documentPhoto.dataset.originalSrc = documentPhoto.src;
+          editableFields.forEach((field) => {
+            const dataField = field.getAttribute("data-field");
+            const savedValue = localStorage.getItem(`data-${dataField}`);
+            if (savedValue) {
+              field.textContent = savedValue;
             }
+          });
+
+          // Ładowanie zdjęcia
+          const savedPhoto = localStorage.getItem("document-photo-data");
+          if (savedPhoto) {
+            documentPhoto.src = savedPhoto;
+            // Zapisz załadowane src jako "oryginalne" dla celów podglądu
+            documentPhoto.dataset.originalSrc = savedPhoto;
+          } else {
+            // Jeśli brak zapisu, użyj domyślnego src z HTML jako "oryginalnego"
+            documentPhoto.dataset.originalSrc = documentPhoto.src;
+          }
         }
 
         // Funkcja do zapisywania danych w Local Storage
         function saveAllDataToLocalStorage() {
-            editableFields.forEach((field) => {
-                const dataField = field.getAttribute("data-field");
-                localStorage.setItem(`data-${dataField}`, field.textContent.trim());
-            });
+          editableFields.forEach((field) => {
+            const dataField = field.getAttribute("data-field");
+            localStorage.setItem(`data-${dataField}`, field.textContent.trim());
+          });
 
-            // Zapisz aktualny src zdjęcia
-            localStorage.setItem("document-photo-data", documentPhoto.src);
+          // Zapisz aktualny src zdjęcia
+          localStorage.setItem("document-photo-data", documentPhoto.src);
         }
 
         // Funkcja do ładowania bieżących danych z dokumentu do formularza edycji
         function loadCurrentDataIntoForm() {
-            fieldsMapping.forEach((item) => {
-                const inputElement = document.getElementById(item.inputId);
-                const displayElement = document.querySelector(
-                    `[data-field="${item.dataField}"]`
-                );
+          fieldsMapping.forEach((item) => {
+            const inputElement = document.getElementById(item.inputId);
+            const displayElement = document.querySelector(
+              `[data-field="${item.dataField}"]`,
+            );
 
-                if (inputElement && displayElement) {
-                    // Załaduj aktualną wartość z dokumentu do inputu
-                    inputElement.value = displayElement.textContent.trim();
-                }
-            });
+            if (inputElement && displayElement) {
+              // Załaduj aktualną wartość z dokumentu do inputu
+              inputElement.value = displayElement.textContent.trim();
+            }
+          });
         }
 
         // --- Inicjalizacja: Wczytanie danych przy starcie ---
@@ -992,68 +975,68 @@
 
         // Przełączanie widoczności formularza
         toggleButton.addEventListener("click", () => {
-            if (editForm.style.display === "block") {
-                // Ukrycie formularza: przywróć domyślne zdjęcie, jeśli zostało zmienione
-                documentPhoto.src = documentPhoto.dataset.originalSrc;
-                photoInput.value = ""; // Wyczyść pole pliku
-                editForm.style.display = "none";
-            } else {
-                // Pokazanie formularza: załaduj aktualne dane do inputów
-                loadCurrentDataIntoForm();
-                editForm.style.display = "block";
-                editForm.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+          if (editForm.style.display === "block") {
+            // Ukrycie formularza: przywróć domyślne zdjęcie, jeśli zostało zmienione
+            documentPhoto.src = documentPhoto.dataset.originalSrc;
+            photoInput.value = ""; // Wyczyść pole pliku
+            editForm.style.display = "none";
+          } else {
+            // Pokazanie formularza: załaduj aktualne dane do inputów
+            loadCurrentDataIntoForm();
+            editForm.style.display = "block";
+            editForm.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         });
 
         // Obsługa podglądu zdjęcia
         photoInput.addEventListener("change", function () {
-            const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    // Tymczasowy podgląd nowego zdjęcia
-                    documentPhoto.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
+          const file = this.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              // Tymczasowy podgląd nowego zdjęcia
+              documentPhoto.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
         });
 
         // Obsługa przycisku "Zapisz Zmiany"
         updateButton.addEventListener("click", () => {
-            // Aktualizacja wszystkich pól tekstowych
-            fieldsMapping.forEach((item) => {
-                const inputElement = document.getElementById(item.inputId);
-                const displayElement = document.querySelector(
-                    `[data-field="${item.dataField}"]`
-                );
+          // Aktualizacja wszystkich pól tekstowych
+          fieldsMapping.forEach((item) => {
+            const inputElement = document.getElementById(item.inputId);
+            const displayElement = document.querySelector(
+              `[data-field="${item.dataField}"]`,
+            );
 
-                if (inputElement && displayElement) {
-                    const newValue = inputElement.value.toUpperCase().trim();
-                    if (newValue) {
-                        displayElement.textContent = newValue;
-                    }
-                }
-            });
+            if (inputElement && displayElement) {
+              const newValue = inputElement.value.toUpperCase().trim();
+              if (newValue) {
+                displayElement.textContent = newValue;
+              }
+            }
+          });
 
-            // Zaktualizuj "oryginalne" src zdjęcia na nowo wybrane
-            documentPhoto.dataset.originalSrc = documentPhoto.src;
+          // Zaktualizuj "oryginalne" src zdjęcia na nowo wybrane
+          documentPhoto.dataset.originalSrc = documentPhoto.src;
 
-            // Zapisz wszystkie zaktualizowane dane do Local Storage
-            saveAllDataToLocalStorage();
+          // Zapisz wszystkie zaktualizowane dane do Local Storage
+          saveAllDataToLocalStorage();
 
-            alert("Dane dokumentu zostały zaktualizowane i zapisane!");
+          alert("Dane dokumentu zostały zaktualizowane i zapisane!");
 
-            // Ukrycie formularza po zapisie
-            editForm.style.display = "none";
-            
-            // 🔥 NOWA LINIA: Ukrycie przycisku "Edytuj dane dokumentu"
-            toggleButton.style.display = "none"; 
+          // Ukrycie formularza po zapisie
+          editForm.style.display = "none";
 
-            // Wyczyść pole wyboru pliku
-            photoInput.value = "";
+          // 🔥 NOWA LINIA: Ukrycie przycisku "Edytuj dane dokumentu"
+          toggleButton.style.display = "none";
+
+          // Wyczyść pole wyboru pliku
+          photoInput.value = "";
         });
-    });
-</script>
+      });
+    </script>
     <audio class="audio-output" style="display: none"></audio>
     <div id="volume-booster-visusalizer">
       <div class="sound">
@@ -1067,7 +1050,7 @@
         <div data-range="21-40" class="segment"><span></span></div>
         <div data-range="41-60" class="segment"><span></span></div>
         <div data-range="61-80" class="segment"><span></span></div>
-        </div>
+      </div>
     </div>
   </body>
 </html>
