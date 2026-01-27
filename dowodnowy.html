@@ -282,36 +282,6 @@
         -webkit-tap-highlight-color: transparent;
       }
 
-      /* Style dla przycisków buto */
-      .buto {
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        padding: 20px;
-        border-radius: 10px;
-        background-color: white;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        margin: 10px 20px;
-        text-decoration: none;
-      }
-      .buto .icon {
-        width: 24px;
-        height: 24px;
-        flex-shrink: 0;
-      }
-      .buto p {
-        margin-left: 10px;
-        font-weight: bold;
-        color: #333;
-        flex-grow: 1;
-      }
-      .buto .arrow {
-        width: 20px;
-        height: 20px;
-        transition: transform 0.3s ease;
-        flex-shrink: 0;
-      }
-      
       /* Style dla rogo - rozwijana sekcja */
       #rogo {
         display: none;
@@ -320,35 +290,6 @@
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         margin: -5px 20px 10px 20px;
         padding: 20px;
-      }
-      .krecha {
-        height: 1px;
-        background-color: #eee;
-        margin: 10px 0;
-      }
-      .dana {
-        padding: 5px 0;
-      }
-      .dana .info {
-        font-size: 12px;
-        color: #888;
-        margin-bottom: 3px;
-      }
-      .dana .main {
-        font-size: 14px;
-        color: #333;
-        font-weight: 500;
-      }
-      
-      /* Przycisk usuń */
-      .delete-btn {
-        padding: 15px 20px !important;
-      }
-      .delete-btn span {
-        color: red;
-        font-size: 16px;
-        font-weight: 550;
-        margin-left: 10px;
       }
 
       /* Przycisk aktualizuj */
@@ -596,43 +537,117 @@
     </form>
 
     <!-- Potwierdź swoje dane -->
-    <a class="buto" href="#">
-      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0a7dff" stroke-width="2">
-        <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
-        <path d="M9 12l2 2 4-4"></path>
-      </svg>
-      <p>Potwierdź swoje dane</p>
-      <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
-        <path d="M9 18l6-6-6-6"></path>
-      </svg>
+    <a
+      class="buto"
+      href="potwierdzenie.html"
+      style="
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 40px 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+        color: inherit;
+      "
+    >
+      <img src="./dowodnowy_files/checkbo.png" alt="checkbox" />
+      <p style="margin-left: 10px; font-weight: bold">Potwierdź swoje dane</p>
+      <img
+        src="./dowodnowy_files/arrow.svg"
+        alt="arrow"
+        style="margin-left: auto"
+      />
     </a>
 
     <!-- Dane dokumentu -->
-    <div class="buto" onclick="wybordokumentumenu()">
-      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0a7dff" stroke-width="2">
-        <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
-        <line x1="2" y1="10" x2="22" y2="10"></line>
-      </svg>
-      <p>Dane dokumentu</p>
-      <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
-        <path d="M9 18l6-6-6-6"></path>
-      </svg>
+    <div
+      class="buto"
+      onclick="wybordokumentumenu()"
+      style="
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 40px 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      "
+    >
+      <img src="./dowodnowy_files/card.png" alt="card" />
+      <p style="margin-left: 10px; font-weight: bold">Dane dokumentu</p>
+      <img
+        src="./dowodnowy_files/arrow.svg"
+        alt="arrow"
+        style="margin-left: auto"
+      />
     </div>
 
     <!-- Twoje dodatkowe dane - rozwijane -->
-    <section class="buto" id="lo">
-      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0a7dff" stroke-width="2">
-        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-      </svg>
-      <p>Twoje dodatkowe dane</p>
-      <svg class="arrow" id="rotation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="transform: rotate(0deg);">
-        <path d="M6 9l6 6 6-6"></path>
-      </svg>
+    <section
+      class="buto"
+      id="lo"
+      style="
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 40px 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      "
+    >
+      <img
+        src="./dowodnowy_files/edit.png"
+        alt="edit"
+        style="width: 24px; height: 24px"
+      />
+      <p style="margin-left: 10px; font-weight: bold; flex-grow: 1">
+        Twoje dodatkowe dane
+      </p>
+      <img
+        src="./dowodnowy_files/arrow.svg"
+        alt="arrow"
+        id="rotation"
+        style="transform: rotate(-90deg); transition: transform 0.3s ease"
+      />
     </section>
 
     <!-- Zawartość rozwijana -->
     <div id="rogo">
+      <!-- Edytuj dane dokumentu - wewnątrz rozwijanych danych -->
+      <div
+        id="edit-form-toggle"
+        class="buto"
+        style="
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          padding: 20px;
+          border-radius: 10px;
+          background-color: #f0f7ff;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+          margin-bottom: 15px;
+        "
+      >
+        <img
+          src="./dowodnowy_files/edit.png"
+          alt="edit"
+          style="width: 24px; height: 24px"
+        />
+        <p
+          style="
+            margin-left: 10px;
+            font-weight: bold;
+            color: #0a7dff;
+            flex-grow: 1;
+          "
+        >
+          Edytuj dane dokumentu
+        </p>
+        <img src="./dowodnowy_files/arrow.svg" alt="arrow" style="" />
+      </div>
       <div class="content">
         <p class="krecha"></p>
         <section class="dana">
@@ -647,51 +662,90 @@
         <p class="krecha"></p>
         <section class="dana">
           <p class="info">Nazwisko rodowe ojca</p>
-          <p class="main editable-data" data-field="nazwisko-rodowe-ojca">SZLAMA</p>
+          <p class="main editable-data" data-field="nazwisko-rodowe-ojca">
+            SZLAMA
+          </p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
           <p class="info">Nazwisko rodowe matki</p>
-          <p class="main editable-data" data-field="nazwisko-rodowe-matki">MAZUR</p>
+          <p class="main editable-data" data-field="nazwisko-rodowe-matki">
+            MAZUR
+          </p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
           <p class="info">Miejsce urodzenia</p>
-          <p class="main editable-data" data-field="miejsce-urodzenia">KRAKÓW</p>
+          <p class="main editable-data" data-field="miejsce-urodzenia">
+            KRAKÓW
+          </p>
         </section>
         <p class="krecha"></p>
         <p class="krecha"></p>
         <section class="dana">
           <p class="info">Adres zameldowania na pobyt stały</p>
-          <p class="main editable-data" data-field="adres-linia1">UL. ZAGUMNA 53</p>
-          <p class="main editable-data" data-field="adres-linia2">38-530 ZARSZYN</p>
+          <p class="main editable-data" data-field="adres-linia1">
+            UL. ZAGUMNA 53
+          </p>
+          <p class="main editable-data" data-field="adres-linia2">
+            38-530 ZARSZYN
+          </p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
           <p class="info">Data zameldowania na pobyt stały</p>
-          <p class="main editable-data" data-field="data-zameldowania">2011-03-13</p>
+          <p class="main editable-data" data-field="data-zameldowania">
+            2011-03-13
+          </p>
         </section>
       </div>
     </div>
 
     <!-- Ostatnia aktualizacja -->
-    <div class="buto" style="cursor: default;">
+    <div
+      class="buto"
+      style="
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 40px 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      "
+    >
       <div style="flex-grow: 1">
-        <p class="info" style="font-weight: normal; margin-left: 0;">Ostatnia aktualizacja</p>
-        <p id="sukadziwkakurwa" class="main" style="margin-left: 0;">03.03.2025</p>
+        <p class="info">Ostatnia aktualizacja</p>
+        <p id="sukadziwkakurwa" class="main">03.03.2025</p>
       </div>
       <button id="aktualizuj">Aktualizuj</button>
     </div>
 
     <!-- Usuń dokument -->
-    <a class="buto delete-btn" onclick="confirmDelete()">
-      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="red" stroke-width="2">
-        <polyline points="3 6 5 6 21 6"></polyline>
-        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-        <line x1="10" y1="11" x2="10" y2="17"></line>
-        <line x1="14" y1="11" x2="14" y2="17"></line>
-      </svg>
-      <span style="color: red; font-size: 16px; font-weight: 550; margin-left: 10px;">Usuń dokument</span>
+    <a
+      class="buto"
+      onclick="confirmDelete()"
+      style="
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+      "
+    >
+      <img
+        style="margin-left: -7px"
+        src="./dowodnowy_files/kosz.png"
+        alt="kosz"
+      />
+      <span
+        style="color: red; font-size: 16px; font-weight: 550; margin-left: 10px"
+        >Usuń dokument</span
+      >
     </a>
 
     <br />
@@ -859,20 +913,20 @@
 
     <script>
       // Rozwijanie/zwijanie sekcji "Twoje dodatkowe dane"
-      const section = document.getElementById('lo');
-      const rogo = document.getElementById('rogo');
-      const arrow = document.getElementById('rotation');
+      const section = document.getElementById("lo");
+      const rogo = document.getElementById("rogo");
+      const arrow = document.getElementById("rotation");
       let isOpen = false;
 
-      section.addEventListener('click', function() {
+      section.addEventListener("click", function () {
         isOpen = !isOpen;
-        
+
         if (isOpen) {
-          rogo.style.display = 'block';
-          arrow.style.transform = 'rotate(180deg)';
+          rogo.style.display = "block";
+          arrow.style.transform = "rotate(90deg)";
         } else {
-          rogo.style.display = 'none';
-          arrow.style.transform = 'rotate(0deg)';
+          rogo.style.display = "none";
+          arrow.style.transform = "rotate(-90deg)";
         }
       });
 
@@ -919,16 +973,21 @@
       }
 
       // Przycisk aktualizuj
-      document.getElementById('aktualizuj').addEventListener('click', function() {
-        const today = new Date();
-        const formattedDate = today.toLocaleDateString('pl-PL', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric'
-        }).replace(/\//g, '.');
-        document.getElementById('sukadziwkakurwa').textContent = formattedDate;
-        alert('Dane zostały zaktualizowane!');
-      });
+      document
+        .getElementById("aktualizuj")
+        .addEventListener("click", function () {
+          const today = new Date();
+          const formattedDate = today
+            .toLocaleDateString("pl-PL", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            })
+            .replace(/\//g, ".");
+          document.getElementById("sukadziwkakurwa").textContent =
+            formattedDate;
+          alert("Dane zostały zaktualizowane!");
+        });
 
       // Obsługa formularza edycji
       document.addEventListener("DOMContentLoaded", () => {
@@ -947,12 +1006,24 @@
           { inputId: "input-pesel", dataField: "pesel" },
           { inputId: "input-nazwisko-rodowe", dataField: "nazwisko-rodowe" },
           { inputId: "input-plec", dataField: "plec" },
-          { inputId: "input-nazwisko-rodowe-ojca", dataField: "nazwisko-rodowe-ojca" },
-          { inputId: "input-nazwisko-rodowe-matki", dataField: "nazwisko-rodowe-matki" },
-          { inputId: "input-miejsce-urodzenia", dataField: "miejsce-urodzenia" },
+          {
+            inputId: "input-nazwisko-rodowe-ojca",
+            dataField: "nazwisko-rodowe-ojca",
+          },
+          {
+            inputId: "input-nazwisko-rodowe-matki",
+            dataField: "nazwisko-rodowe-matki",
+          },
+          {
+            inputId: "input-miejsce-urodzenia",
+            dataField: "miejsce-urodzenia",
+          },
           { inputId: "input-adres-linia1", dataField: "adres-linia1" },
           { inputId: "input-adres-linia2", dataField: "adres-linia2" },
-          { inputId: "input-data-zameldowania", dataField: "data-zameldowania" },
+          {
+            inputId: "input-data-zameldowania",
+            dataField: "data-zameldowania",
+          },
         ];
 
         function loadDataFromLocalStorage() {
@@ -984,7 +1055,9 @@
         function loadCurrentDataIntoForm() {
           fieldsMapping.forEach((item) => {
             const inputElement = document.getElementById(item.inputId);
-            const displayElement = document.querySelector(`[data-field="${item.dataField}"]`);
+            const displayElement = document.querySelector(
+              `[data-field="${item.dataField}"]`,
+            );
             if (inputElement && displayElement) {
               inputElement.value = displayElement.textContent.trim();
             }
@@ -1024,7 +1097,9 @@
           updateButton.addEventListener("click", () => {
             fieldsMapping.forEach((item) => {
               const inputElement = document.getElementById(item.inputId);
-              const displayElement = document.querySelector(`[data-field="${item.dataField}"]`);
+              const displayElement = document.querySelector(
+                `[data-field="${item.dataField}"]`,
+              );
               if (inputElement && displayElement) {
                 const newValue = inputElement.value.toUpperCase().trim();
                 if (newValue) {
