@@ -33,7 +33,6 @@
         margin: 20px auto;
         box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
         font-family: Arial, sans-serif;
-        /* Styl dla ukrycia/pokazania */
         display: none;
       }
 
@@ -90,7 +89,6 @@
         background: #0066d1;
       }
 
-      /* Styl dla przełącznika formularza */
       #edit-form-toggle {
         cursor: pointer;
         display: flex;
@@ -109,12 +107,11 @@
       }
 
       #edit-form-toggle img {
-        width: 24px; /* ikona np. ołówek */
+        width: 24px;
         height: 24px;
         margin-right: 10px;
       }
 
-      /* Reszta istniejących stylów... */
       body {
         overscroll-behavior: contain;
       }
@@ -283,6 +280,89 @@
 
       .BottomNav_bnTab__WzkWH {
         -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Style dla przycisków buto */
+      .buto {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        margin: 10px 20px;
+        text-decoration: none;
+      }
+      .buto .icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+      .buto p {
+        margin-left: 10px;
+        font-weight: bold;
+        color: #333;
+        flex-grow: 1;
+      }
+      .buto .arrow {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+      }
+      
+      /* Style dla rogo - rozwijana sekcja */
+      #rogo {
+        display: none;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        margin: -5px 20px 10px 20px;
+        padding: 20px;
+      }
+      .krecha {
+        height: 1px;
+        background-color: #eee;
+        margin: 10px 0;
+      }
+      .dana {
+        padding: 5px 0;
+      }
+      .dana .info {
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 3px;
+      }
+      .dana .main {
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+      }
+      
+      /* Przycisk usuń */
+      .delete-btn {
+        padding: 15px 20px !important;
+      }
+      .delete-btn span {
+        color: red;
+        font-size: 16px;
+        font-weight: 550;
+        margin-left: 10px;
+      }
+
+      /* Przycisk aktualizuj */
+      #aktualizuj {
+        background-color: #0a7dff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      #aktualizuj:hover {
+        background-color: #0866cc;
       }
     </style>
     <link rel="stylesheet" href="./dowodnowy_files/dowodnowy.css" />
@@ -514,173 +594,106 @@
 
       <button type="button" id="update-button">Zapisz Zmiany</button>
     </form>
-    <a
-      class="buto"
-      style="
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        padding: 40px 20px;
-        border-radius: 10px;
-        background-color: white;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      "
-    >
-      <img src="./dowodnowy_files/checkbo.png" alt="checkbox" />
-      <p style="margin-left: 10px; font-weight: bold">Potwierdź swoje dane</p>
-      <img src="./dowodnowy_files/arrow.svg" alt="arrow" id="arrow" />
+
+    <!-- Potwierdź swoje dane -->
+    <a class="buto" href="#">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0a7dff" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+        <path d="M9 12l2 2 4-4"></path>
+      </svg>
+      <p>Potwierdź swoje dane</p>
+      <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
     </a>
 
-    <div
-      class="buto"
-      style="
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        padding: 40px 20px;
-        border-radius: 10px;
-        background-color: white;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      "
-      onclick="wybordokumentumenu()"
-    >
-      <img src="./dowodnowy_files/card.png" alt="card" />
-      <p style="margin-left: 10px; font-weight: bold">Dane dokumentu</p>
-      <img src="./dowodnowy_files/arrow.svg" alt="arrow" id="arrow" />
+    <!-- Dane dokumentu -->
+    <div class="buto" onclick="wybordokumentumenu()">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0a7dff" stroke-width="2">
+        <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+        <line x1="2" y1="10" x2="22" y2="10"></line>
+      </svg>
+      <p>Dane dokumentu</p>
+      <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
     </div>
-    <section
-      class="collapsible buto"
-      id="lo"
-      style="
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        padding: 40px 20px;
-        border-radius: 10px;
-        background-color: white;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      "
-    >
-      <p style="margin-left: -7px; font-weight: bold">Twoje dodatkowe dane</p>
 
-      <img
-        src="./dowodnowy_files/arrow.svg"
-        alt="arrow"
-        id="rotation"
-        style="transform: rotate(-90deg)"
-      />
+    <!-- Twoje dodatkowe dane - rozwijane -->
+    <section class="buto" id="lo">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0a7dff" stroke-width="2">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      <p>Twoje dodatkowe dane</p>
+      <svg class="arrow" id="rotation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="transform: rotate(0deg);">
+        <path d="M6 9l6 6 6-6"></path>
+      </svg>
     </section>
 
-    <div id="edit-form-toggle" class="buto">
-      <img
-        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE3ZGZmIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0iIzBhN2RmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8cGF0aCBkPSJNMTIgMjEuNzVjLTEuMDMgMC0yLjAxLS4yLTEuOTktLjcybS4wMi0xMy41MGE2LjMzIDYuMzMgMCAwIDAtNi4wNi01LjIgNi4zMyA2LjMzIDAgMCAwLTYuMDMgNS4yYy4wMS41Mi0uNTQgLjY5LTEuNDIuNjktMy4wMSAwLTQuNTItMi41OC00LjUyLTUuNTJzMS41MS01LjU2IDQuNTItNS41NmE2LjMzIDYuMzMgMCAwIDAgNi4wMyA1LjI2LjMzIDYuMzMgMCAwIDAgNi4wNi01LjJjLjAxLS41Mi41NC0uNjkgMS40Mi0uNjkgMy4wMSAwIDQuNTIgMi41OCA0LjUyIDUuNTJzLTEuNTEgNS41Ni00LjUyIDUuNTZhMS4wNiAxLjA2IDAgMCAwLS45NC41MmMuMTkgMi4zMi0xLjM1IDQuNDYtMy40OCA1LjE1YTEuNzMgMS43MyAwIDAgMS0xLjIyIDEuNThjLTEuMTguMjItMi40OC4zNC0zLjgxLjM0WiIgY2xpcC1ydWxlPSJldmVub2RkYSIvPgo8L3N2Zz>"
-        alt="Edit Icon"
-      />
-      <p>Edytuj dane dokumentu</p>
-      <img
-        src="./dowodnowy_files/arrow.svg"
-        alt="arrow"
-        id="arrow"
-        style="margin-left: auto"
-      />
-    </div>
+    <!-- Zawartość rozwijana -->
     <div id="rogo">
       <div class="content">
         <p class="krecha"></p>
         <section class="dana">
-          <p class="info">Nazwiskо rodowе</p>
+          <p class="info">Nazwisko rodowe</p>
           <p class="main editable-data" data-field="nazwisko-rodowe">SZLAMA</p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
-          <p class="info">Płеć</p>
+          <p class="info">Płeć</p>
           <p class="main editable-data" data-field="plec">Mężczyzna</p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
-          <p class="info">Nazwiskо rodowе ojca</p>
-          <p class="main editable-data" data-field="nazwisko-rodowe-ojca">
-            SZLAMA
-          </p>
+          <p class="info">Nazwisko rodowe ojca</p>
+          <p class="main editable-data" data-field="nazwisko-rodowe-ojca">SZLAMA</p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
-          <p class="info">Nazwiskо rodowе matki</p>
-          <p class="main editable-data" data-field="nazwisko-rodowe-matki">
-            MAZUR
-          </p>
+          <p class="info">Nazwisko rodowe matki</p>
+          <p class="main editable-data" data-field="nazwisko-rodowe-matki">MAZUR</p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
-          <p class="info">Miejsce urоdzenia</p>
-          <p class="main editable-data" data-field="miejsce-urodzenia">
-            KRAKÓW
-          </p>
+          <p class="info">Miejsce urodzenia</p>
+          <p class="main editable-data" data-field="miejsce-urodzenia">KRAKÓW</p>
         </section>
         <p class="krecha"></p>
         <p class="krecha"></p>
         <section class="dana">
-          <p class="info">Аdres zameldоwania na pobyt stały</p>
-          <p class="main editable-data" data-field="adres-linia1">
-            UL. ZAGUMNA 53
-          </p>
-          <p class="main editable-data" data-field="adres-linia2">
-            38-530 ZARSZYN
-          </p>
+          <p class="info">Adres zameldowania na pobyt stały</p>
+          <p class="main editable-data" data-field="adres-linia1">UL. ZAGUMNA 53</p>
+          <p class="main editable-data" data-field="adres-linia2">38-530 ZARSZYN</p>
         </section>
         <p class="krecha"></p>
         <section class="dana">
-          <p class="info">Data zameldоwaniа na pobyt stały</p>
-          <p class="main editable-data" data-field="data-zameldowania">
-            2011-03-13
-          </p>
+          <p class="info">Data zameldowania na pobyt stały</p>
+          <p class="main editable-data" data-field="data-zameldowania">2011-03-13</p>
         </section>
       </div>
-    </div>
-    <div
-      class="buto"
-      style="
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        padding: 40px 20px;
-        border-radius: 10px;
-        background-color: white;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      "
-    >
-      <div style="flex-grow: 1">
-        <p class="info">Ostatnia aktualizacja</p>
-        <p id="sukadziwkakurwa" class="main">03.03.2025</p>
-      </div>
-      <button id="aktualizuj" href="dashboard.html">Aktualizuj</button>
     </div>
 
-    <link rel="stylesheet" href="./dowodnowy_files/all.min.css" />
-    <a
-      class="buto"
-      style="
-        cursor: pointer;
-        display: flex;
-        align-items: left;
-        padding: 10px 20px;
-        border-radius: 10px;
-        background-color: white;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        text-decoration: none;
-        font-family: Arial, sans-serif;
-      "
-      onclick="confirmDelete()"
-    >
-      <img
-        style="margin-left: -7px"
-        src="./dowodnowy_files/kosz.png"
-        alt="checkbox"
-      />
-      <span style="color: red; font-size: 16px; font-weight: 550"
-        >Usuń dokument</span
-      >
+    <!-- Ostatnia aktualizacja -->
+    <div class="buto" style="cursor: default;">
+      <div style="flex-grow: 1">
+        <p class="info" style="font-weight: normal; margin-left: 0;">Ostatnia aktualizacja</p>
+        <p id="sukadziwkakurwa" class="main" style="margin-left: 0;">03.03.2025</p>
+      </div>
+      <button id="aktualizuj">Aktualizuj</button>
+    </div>
+
+    <!-- Usuń dokument -->
+    <a class="buto delete-btn" onclick="confirmDelete()">
+      <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="red" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        <line x1="10" y1="11" x2="10" y2="17"></line>
+        <line x1="14" y1="11" x2="14" y2="17"></line>
+      </svg>
+      <span style="color: red; font-size: 16px; font-weight: 550; margin-left: 10px;">Usuń dokument</span>
     </a>
+
     <br />
     <br />
     <br />
@@ -724,7 +737,7 @@
         <span class="BottomNav_activeText__6iAIF">Więcej</span>
       </div>
     </div>
-    <script src="./dowodnowy_files/rozwijka.js.pobrane"></script>
+
     <section id="menu" style="display: none">
       <section id="wybordokumentu" style="display: none">
         <div id="szaro"></div>
@@ -832,6 +845,7 @@
         </section>
       </section>
     </section>
+
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
@@ -844,17 +858,42 @@
     </script>
 
     <script>
-      // Definicje podstawowych funkcji JS, których brakuje w oryginalnym kodzie
+      // Rozwijanie/zwijanie sekcji "Twoje dodatkowe dane"
+      const section = document.getElementById('lo');
+      const rogo = document.getElementById('rogo');
+      const arrow = document.getElementById('rotation');
+      let isOpen = false;
+
+      section.addEventListener('click', function() {
+        isOpen = !isOpen;
+        
+        if (isOpen) {
+          rogo.style.display = 'block';
+          arrow.style.transform = 'rotate(180deg)';
+        } else {
+          rogo.style.display = 'none';
+          arrow.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Funkcja usuwania dokumentu
       function confirmDelete() {
         if (confirm("Czy na pewno chcesz usunąć dokument?")) {
-          // Tutaj logika usuwania dokumentu
           alert("Dokument usunięty (symulacja)");
         }
       }
 
+      // Funkcja wyboru dokumentu
       function wybordokumentumenu() {
         const menu = document.getElementById("wybordokumentu");
-        menu.style.display = menu.style.display === "none" ? "block" : "none";
+        const menuParent = document.getElementById("menu");
+        if (menu.style.display === "none" || menu.style.display === "") {
+          menuParent.style.display = "block";
+          menu.style.display = "block";
+        } else {
+          menu.style.display = "none";
+          menuParent.style.display = "none";
+        }
       }
 
       function danedowodowe() {
@@ -870,6 +909,7 @@
       function zamknij2() {
         document.getElementById("danedowodu").style.display = "none";
         document.getElementById("danemdowodu").style.display = "none";
+        document.getElementById("menu").style.display = "none";
       }
 
       function wroc() {
@@ -877,8 +917,20 @@
         document.getElementById("danemdowodu").style.display = "none";
         document.getElementById("wybordokumentu").style.display = "block";
       }
-      // --- KONIEC DEFINICJI PODSTAWOWYCH FUNKCJI ---
 
+      // Przycisk aktualizuj
+      document.getElementById('aktualizuj').addEventListener('click', function() {
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString('pl-PL', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }).replace(/\//g, '.');
+        document.getElementById('sukadziwkakurwa').textContent = formattedDate;
+        alert('Dane zostały zaktualizowane!');
+      });
+
+      // Obsługa formularza edycji
       document.addEventListener("DOMContentLoaded", () => {
         const editForm = document.getElementById("edit-data-form");
         const toggleButton = document.getElementById("edit-form-toggle");
@@ -887,37 +939,22 @@
         const documentPhoto = document.getElementById("document-photo");
         const editableFields = document.querySelectorAll(".editable-data");
 
-        // Lista wszystkich pól do edycji (mapowanie ID inputu do atrybutu data-field)
         const fieldsMapping = [
           { inputId: "input-imie", dataField: "imie" },
           { inputId: "input-nazwisko", dataField: "nazwisko" },
           { inputId: "input-obywatelstwo", dataField: "obywatelstwo" },
           { inputId: "input-data-urodzenia", dataField: "data-urodzenia" },
           { inputId: "input-pesel", dataField: "pesel" },
-          // Dodatkowe dane
           { inputId: "input-nazwisko-rodowe", dataField: "nazwisko-rodowe" },
           { inputId: "input-plec", dataField: "plec" },
-          {
-            inputId: "input-nazwisko-rodowe-ojca",
-            dataField: "nazwisko-rodowe-ojca",
-          },
-          {
-            inputId: "input-nazwisko-rodowe-matki",
-            dataField: "nazwisko-rodowe-matki",
-          },
-          {
-            inputId: "input-miejsce-urodzenia",
-            dataField: "miejsce-urodzenia",
-          },
+          { inputId: "input-nazwisko-rodowe-ojca", dataField: "nazwisko-rodowe-ojca" },
+          { inputId: "input-nazwisko-rodowe-matki", dataField: "nazwisko-rodowe-matki" },
+          { inputId: "input-miejsce-urodzenia", dataField: "miejsce-urodzenia" },
           { inputId: "input-adres-linia1", dataField: "adres-linia1" },
           { inputId: "input-adres-linia2", dataField: "adres-linia2" },
-          {
-            inputId: "input-data-zameldowania",
-            dataField: "data-zameldowania",
-          },
+          { inputId: "input-data-zameldowania", dataField: "data-zameldowania" },
         ];
 
-        // Funkcja do ładowania danych z Local Storage
         function loadDataFromLocalStorage() {
           editableFields.forEach((field) => {
             const dataField = field.getAttribute("data-field");
@@ -927,113 +964,88 @@
             }
           });
 
-          // Ładowanie zdjęcia
           const savedPhoto = localStorage.getItem("document-photo-data");
           if (savedPhoto) {
             documentPhoto.src = savedPhoto;
-            // Zapisz załadowane src jako "oryginalne" dla celów podglądu
             documentPhoto.dataset.originalSrc = savedPhoto;
           } else {
-            // Jeśli brak zapisu, użyj domyślnego src z HTML jako "oryginalnego"
             documentPhoto.dataset.originalSrc = documentPhoto.src;
           }
         }
 
-        // Funkcja do zapisywania danych w Local Storage
         function saveAllDataToLocalStorage() {
           editableFields.forEach((field) => {
             const dataField = field.getAttribute("data-field");
             localStorage.setItem(`data-${dataField}`, field.textContent.trim());
           });
-
-          // Zapisz aktualny src zdjęcia
           localStorage.setItem("document-photo-data", documentPhoto.src);
         }
 
-        // Funkcja do ładowania bieżących danych z dokumentu do formularza edycji
         function loadCurrentDataIntoForm() {
           fieldsMapping.forEach((item) => {
             const inputElement = document.getElementById(item.inputId);
-            const displayElement = document.querySelector(
-              `[data-field="${item.dataField}"]`,
-            );
-
+            const displayElement = document.querySelector(`[data-field="${item.dataField}"]`);
             if (inputElement && displayElement) {
-              // Załaduj aktualną wartość z dokumentu do inputu
               inputElement.value = displayElement.textContent.trim();
             }
           });
         }
 
-        // --- Inicjalizacja: Wczytanie danych przy starcie ---
         loadDataFromLocalStorage();
 
-        // --- Obsługa formularza i zdarzeń ---
-
-        // Przełączanie widoczności formularza
-        toggleButton.addEventListener("click", () => {
-          if (editForm.style.display === "block") {
-            // Ukrycie formularza: przywróć domyślne zdjęcie, jeśli zostało zmienione
-            documentPhoto.src = documentPhoto.dataset.originalSrc;
-            photoInput.value = ""; // Wyczyść pole pliku
-            editForm.style.display = "none";
-          } else {
-            // Pokazanie formularza: załaduj aktualne dane do inputów
-            loadCurrentDataIntoForm();
-            editForm.style.display = "block";
-            editForm.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-
-        // Obsługa podglądu zdjęcia
-        photoInput.addEventListener("change", function () {
-          const file = this.files[0];
-          if (file) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-              // Tymczasowy podgląd nowego zdjęcia
-              documentPhoto.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-          }
-        });
-
-        // Obsługa przycisku "Zapisz Zmiany"
-        updateButton.addEventListener("click", () => {
-          // Aktualizacja wszystkich pól tekstowych
-          fieldsMapping.forEach((item) => {
-            const inputElement = document.getElementById(item.inputId);
-            const displayElement = document.querySelector(
-              `[data-field="${item.dataField}"]`,
-            );
-
-            if (inputElement && displayElement) {
-              const newValue = inputElement.value.toUpperCase().trim();
-              if (newValue) {
-                displayElement.textContent = newValue;
-              }
+        if (toggleButton) {
+          toggleButton.addEventListener("click", () => {
+            if (editForm.style.display === "block") {
+              documentPhoto.src = documentPhoto.dataset.originalSrc;
+              photoInput.value = "";
+              editForm.style.display = "none";
+            } else {
+              loadCurrentDataIntoForm();
+              editForm.style.display = "block";
+              editForm.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           });
+        }
 
-          // Zaktualizuj "oryginalne" src zdjęcia na nowo wybrane
-          documentPhoto.dataset.originalSrc = documentPhoto.src;
+        if (photoInput) {
+          photoInput.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = function (e) {
+                documentPhoto.src = e.target.result;
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+        }
 
-          // Zapisz wszystkie zaktualizowane dane do Local Storage
-          saveAllDataToLocalStorage();
+        if (updateButton) {
+          updateButton.addEventListener("click", () => {
+            fieldsMapping.forEach((item) => {
+              const inputElement = document.getElementById(item.inputId);
+              const displayElement = document.querySelector(`[data-field="${item.dataField}"]`);
+              if (inputElement && displayElement) {
+                const newValue = inputElement.value.toUpperCase().trim();
+                if (newValue) {
+                  displayElement.textContent = newValue;
+                }
+              }
+            });
 
-          alert("Dane dokumentu zostały zaktualizowane i zapisane!");
-
-          // Ukrycie formularza po zapisie
-          editForm.style.display = "none";
-
-          // 🔥 NOWA LINIA: Ukrycie przycisku "Edytuj dane dokumentu"
-          toggleButton.style.display = "none";
-
-          // Wyczyść pole wyboru pliku
-          photoInput.value = "";
-        });
+            documentPhoto.dataset.originalSrc = documentPhoto.src;
+            saveAllDataToLocalStorage();
+            alert("Dane dokumentu zostały zaktualizowane i zapisane!");
+            editForm.style.display = "none";
+            if (toggleButton) {
+              toggleButton.style.display = "none";
+            }
+            photoInput.value = "";
+          });
+        }
       });
     </script>
+
     <audio class="audio-output" style="display: none"></audio>
     <div id="volume-booster-visusalizer">
       <div class="sound">
